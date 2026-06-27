@@ -66,15 +66,16 @@ def consolidate_presentations(
     output_path = render_presentation(pres, output_dir=output_dir, filename=output_filename)
 
     # Calculate statistics
-    unique_slides = merged_deck.duplicate_count
+    unique_slides_in_input = len(merged_deck.merged_slides) - merged_deck.duplicate_count
     duplicate_slides = merged_deck.duplicate_count
-    total_slides = len(final_slides)
+    total_slides_in_output = len(final_slides)
 
     return {
         "status": "success",
         "output_path": os.path.abspath(output_path),
-        "total_slides_in_output": total_slides,
+        "total_slides_in_output": total_slides_in_output,
         "original_total_slides": len(merged_deck.merged_slides),
+        "unique_slides_in_input": unique_slides_in_input,
         "duplicate_slides_removed": duplicate_slides,
         "source_decks": deck_names,
         "goal": goal,
